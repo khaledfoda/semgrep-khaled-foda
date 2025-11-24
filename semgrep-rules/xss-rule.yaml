@@ -1,0 +1,46 @@
+rules:
+  - id: xss-echo-user-input
+    message: XSS - User input echoed without encoding
+    languages: [php]
+    severity: ERROR
+    pattern: |
+      echo $variable;
+    metadata:
+      category: security
+      technology: [php]
+      cwe: "CWE-79"
+      owasp: "A03:2021-Injection"
+
+  - id: xss-echo-row-data
+    message: XSS - Database row data echoed without encoding
+    languages: [php]
+    severity: ERROR
+    pattern: |
+      echo $row->...;
+    metadata:
+      category: security
+      technology: [php, mysql]
+      cwe: "CWE-79"
+      owasp: "A03:2021-Injection"
+
+  - id: xss-no-encoding-enabled
+    message: XSS - Output encoding disabled
+    languages: [php]
+    severity: HIGH
+    pattern: $lEncodeOutput = false;
+    metadata:
+      category: security
+      technology: [php]
+      cwe: "CWE-79"
+
+  - id: xss-password-in-output
+    message: XSS - Password displayed in output
+    languages: [php]
+    severity: CRITICAL
+    pattern: |
+      echo ...password...;
+    metadata:
+      category: security
+      technology: [php]
+      cwe: "CWE-200"  
+      owasp: "A01:2021-Broken Access Control"

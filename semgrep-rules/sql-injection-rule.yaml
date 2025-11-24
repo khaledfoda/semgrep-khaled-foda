@@ -1,0 +1,26 @@
+rules:
+  - id: sql-injection-user-account-query
+    message: SQL Injection - User input directly used in SQL query without sanitization
+    languages: [php]
+    severity: ERROR
+    pattern: $SQLQueryHandler->getUserAccount($username, $password)
+
+  - id: sql-injection-request-superglobal
+    message: SQL Injection - $_REQUEST superglobal used for sensitive data
+    languages: [php]
+    severity: ERROR
+    pattern: $_REQUEST["username"]
+
+  - id: sql-injection-post-superglobal
+    message: SQL Injection - $_POST superglobal used for sensitive data
+    languages: [php]
+    severity: ERROR
+    pattern: $_POST["username"]
+
+  - id: sql-injection-no-input-validation
+    message: SQL Injection - No input validation before database query
+    languages: [php]
+    severity: WARNING
+    pattern: |
+      $lUsername = $_REQUEST[...];
+      $SQLQueryHandler->getUserAccount($lUsername, ...)
